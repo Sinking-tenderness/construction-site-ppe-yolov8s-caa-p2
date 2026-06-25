@@ -20,6 +20,9 @@ Place the COCO-pretrained `yolov8s.pt` at `weights/yolov8s.pt`. The published
 author checkpoint may optionally be stored as `weights/author_best.pt` for
 reference-only evaluation.
 
+On AutoDL, `scripts/prepare_remote.sh` reuses the CUDA-enabled PyTorch already
+provided by the image and installs the remaining pinned training packages.
+
 ## Data layout
 
 ```text
@@ -50,6 +53,12 @@ bash scripts/run_caa.sh
 ```
 
 Run each command inside a separate `tmux` session.
+
+To run training and all evaluations sequentially:
+
+```bash
+bash scripts/run_full_pipeline.sh
+```
 
 ## Evaluation
 
