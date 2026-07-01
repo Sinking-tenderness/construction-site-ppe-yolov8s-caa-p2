@@ -39,16 +39,20 @@ def main() -> None:
     parser.add_argument("--conf", type=float, default=0.001)
     parser.add_argument("--iou", type=float, default=0.7)
     parser.add_argument("--output", default="artifacts/coco_standard")
+    parser.add_argument("--tag", default=None)
     args = parser.parse_args()
 
     register_custom_modules()
     model_path = resolve_project_path(args.model)
+    tag = args.tag or model_path.parent.parent.name
     image_dir = resolve_project_path(args.images)
     annotation_path = resolve_project_path(args.annotations)
     output_dir = resolve_project_path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     coco_gt = COCO(str(annotation_path))
+    coco_gt.dataset.setdefault("info", {})
+    coco_gt.dataset.setdefault("licenses", [])
     model = YOLO(str(model_path))
     predictions: list[dict[str, object]] = []
     timings: list[float] = []
@@ -78,7 +82,7 @@ def main() -> None:
                 }
             )
 
-    prediction_json = output_dir / f"{model_path.stem}_standard_predictions.json"
+    prediction_json = output_dir / f"{tag}_standard_predictions.json"
     prediction_json.write_text(json.dumps(predictions), encoding="utf-8")
     coco_dt = coco_gt.loadRes(str(prediction_json))
     evaluator = COCOeval(coco_gt, coco_dt, "bbox")
@@ -88,17 +92,17 @@ def main() -> None:
 
     summary = {
         "model": str(model_path),
+        "tag": tag,
         "method": "standard",
         "imgsz": args.imgsz,
         "metrics": dict(zip(METRIC_NAMES, [float(value) for value in evaluator.stats])),
         "mean_seconds_per_image": sum(timings) / len(timings),
         "fps": len(timings) / sum(timings),
     }
-    summary_path = output_dir / f"{model_path.stem}_standard_summary.json"
+    summary_path = output_dir / f"{tag}_standard_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
     main()
-

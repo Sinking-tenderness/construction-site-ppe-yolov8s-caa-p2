@@ -20,23 +20,28 @@ def main() -> None:
     parser.add_argument("--images", default="data/ppe/test/images")
     parser.add_argument("--annotations", default="data/ppe/annotations/instances_test.json")
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--conf", type=float, default=0.25)
+    parser.add_argument("--conf", type=float, default=0.001)
     parser.add_argument("--slice", type=int, default=640)
     parser.add_argument("--overlap", type=float, default=0.2)
     parser.add_argument("--postprocess", choices=["NMS", "NMM"], default="NMM")
     parser.add_argument("--output", default="artifacts/sahi")
+    parser.add_argument("--tag", default=None)
     args = parser.parse_args()
 
     register_custom_modules()
+    model_path = resolve_project_path(args.model)
+    tag = args.tag or model_path.parent.parent.name
     image_dir = resolve_project_path(args.images)
     annotation_path = resolve_project_path(args.annotations)
     output_dir = resolve_project_path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     coco_gt = COCO(str(annotation_path))
+    coco_gt.dataset.setdefault("info", {})
+    coco_gt.dataset.setdefault("licenses", [])
     detection_model = AutoDetectionModel.from_pretrained(
         model_type="ultralytics",
-        model_path=str(resolve_project_path(args.model)),
+        model_path=str(model_path),
         confidence_threshold=args.conf,
         device=args.device,
     )
@@ -69,7 +74,7 @@ def main() -> None:
                 }
             )
 
-    prediction_json = output_dir / f"{Path(args.model).stem}_sahi_predictions.json"
+    prediction_json = output_dir / f"{tag}_sahi_predictions.json"
     prediction_json.write_text(json.dumps(predictions), encoding="utf-8")
     coco_dt = coco_gt.loadRes(str(prediction_json))
     evaluator = COCOeval(coco_gt, coco_dt, "bbox")
@@ -93,6 +98,7 @@ def main() -> None:
     ]
     summary = {
         "model": args.model,
+        "tag": tag,
         "slice": args.slice,
         "overlap": args.overlap,
         "postprocess": args.postprocess,
@@ -100,11 +106,10 @@ def main() -> None:
         "mean_seconds_per_image": sum(timings) / len(timings),
         "fps": len(timings) / sum(timings),
     }
-    summary_path = output_dir / f"{Path(args.model).stem}_sahi_summary.json"
+    summary_path = output_dir / f"{tag}_sahi_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
     main()
-

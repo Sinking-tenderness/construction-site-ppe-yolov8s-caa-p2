@@ -16,27 +16,4 @@ mkdir -p runs artifacts
 
 bash scripts/run_baseline.sh
 bash scripts/run_caa.sh
-
-python evaluate.py \
-  --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt \
-  --output artifacts/evaluation
-python evaluate.py \
-  --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt \
-  --output artifacts/evaluation
-
-python evaluate_coco.py \
-  --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt \
-  --output artifacts/coco_standard
-python evaluate_coco.py \
-  --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt \
-  --output artifacts/coco_standard
-
-python evaluate_sahi.py \
-  --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt \
-  --output artifacts/sahi
-python evaluate_sahi.py \
-  --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt \
-  --output artifacts/sahi
-
-python summarize_experiments.py
-
+bash scripts/run_evaluation_pipeline.sh
