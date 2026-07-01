@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" modified="2026-07-02T00:00:00.000Z" agent="Codex drawio-skill" version="26.0.0">
+  <diagram id="ppe-model" name="YOLOv8s-CAA-P2-LocFT">
+    <mxGraphModel dx="2400" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1500" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="YOLOv8s-CAA-P2-LocFT 施工现场PPE检测网络" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=26;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2280" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="输入 640×640　｜　CAA上下文增强　｜　P2/P3/P4/P5四尺度检测　｜　10类PPE目标" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="2280" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backbone" value="骨干网络 Backbone" style="swimlane;startSize=38;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fillColor=#F8FAFC;swimlaneFillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="500" height="1150" as="geometry"/>
+        </mxCell>
+        <mxCell id="neck" value="多尺度特征融合 Neck（自顶向下 + 自底向上）" style="swimlane;startSize=38;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fillColor=#F8FAFC;swimlaneFillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="870" height="1150" as="geometry"/>
+        </mxCell>
+        <mxCell id="heads" value="四尺度检测 Head" style="swimlane;startSize=38;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fillColor=#FFFDF8;swimlaneFillColor=#FFFDF8;strokeColor=#D79B00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="430" width="350" height="850" as="geometry"/>
+        </mxCell>
+        <mxCell id="outputs" value="检测输出" style="swimlane;startSize=38;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fillColor=#F5FFF5;swimlaneFillColor=#F5FFF5;strokeColor=#82B366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1950" y="480" width="350" height="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="caaBox" value="创新① CAA 上下文锚定注意力（嵌入骨干P4/P5阶段）" style="swimlane;startSize=36;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fillColor=#FCF9FF;swimlaneFillColor=#FCF9FF;strokeColor=#9673A6;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="110" width="870" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="locftBox" value="创新③ 定位精修与部署（独立于结构消融）" style="swimlane;startSize=34;rounded=1;container=1;collapsible=0;pointerEvents=0;html=1;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fillColor=#FFF7FA;swimlaneFillColor=#FFF7FA;strokeColor=#C75B7A;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="1320" width="1680" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bInput" value="输入图像&#xa;(B, 3, 640, 640)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;" vertex="1" parent="backbone">
+          <mxGeometry x="145" y="65" width="210" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="bP1" value="Conv 3×3 / 2&#xa;P1: (B, 32, 320, 320)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="backbone">
+          <mxGeometry x="130" y="210" width="240" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="bP2" value="Conv / 2 + C2f×1&#xa;P2/4: (B, 64, 160, 160)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fillColor=#FCE8EE;strokeColor=#C75B7A;strokeWidth=3;" vertex="1" parent="backbone">
+          <mxGeometry x="110" y="370" width="280" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="bP3" value="Conv / 2 + C2f×2&#xa;P3/8: (B, 128, 80, 80)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="backbone">
+          <mxGeometry x="110" y="540" width="280" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="bP4" value="Conv / 2 + C2f×2 + CAA&#xa;P4/16: (B, 256, 40, 40)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2.5;" vertex="1" parent="backbone">
+          <mxGeometry x="95" y="710" width="310" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="bP5" value="Conv / 2 + C2f×1 + CAA + SPPF&#xa;P5/32: (B, 512, 20, 20)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2.5;" vertex="1" parent="backbone">
+          <mxGeometry x="75" y="900" width="350" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="bNote" value="蓝色：常规特征提取　紫色：CAA增强　粉色粗边：P2小目标路径" style="text;html=1;align=center;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="backbone">
+          <mxGeometry x="45" y="1050" width="410" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="nP2" value="上采样×2 + Concat(P2) + C2f&#xa;N2/4: (B, 64, 160, 160)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fillColor=#FCE8EE;strokeColor=#C75B7A;strokeWidth=3;" vertex="1" parent="neck">
+          <mxGeometry x="80" y="370" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="nP3" value="上采样×2 + Concat(P3) + C2f&#xa;N3/8: (B, 128, 80, 80)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="80" y="540" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="nP4" value="上采样×2 + Concat(P4) + C2f&#xa;N4/16: (B, 256, 40, 40)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="80" y="710" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="nP5" value="来自骨干P5/SPPF&#xa;(B, 512, 20, 20)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="80" y="900" width="300" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dP3" value="Conv↓2 + Concat(N3) + C2f&#xa;D3/8: (B, 128, 80, 80)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="500" y="540" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dP4" value="Conv↓2 + Concat(N4) + C2f&#xa;D4/16: (B, 256, 40, 40)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="500" y="710" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dP5" value="Conv↓2 + Concat(P5) + C2f&#xa;D5/32: (B, 512, 20, 20)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="neck">
+          <mxGeometry x="500" y="900" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2Callout" value="创新② 新增P2/4高分辨率融合&#xa;保留远距离安全帽、口罩与安全锥细节" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fillColor=#FFF0F5;strokeColor=#C75B7A;strokeWidth=2;dashed=1;" vertex="1" parent="neck">
+          <mxGeometry x="460" y="270" width="360" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hP2" value="P2/4 检测分支&#xa;小目标 / 高分辨率" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fillColor=#FCE8EE;strokeColor=#C75B7A;strokeWidth=3;" vertex="1" parent="heads">
+          <mxGeometry x="55" y="55" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hP3" value="P3/8 检测分支&#xa;小目标" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="heads">
+          <mxGeometry x="55" y="225" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hP4" value="P4/16 检测分支&#xa;中目标" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="heads">
+          <mxGeometry x="55" y="395" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hP5" value="P5/32 检测分支&#xa;大目标 / 强语义" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=13;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="heads">
+          <mxGeometry x="55" y="585" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="hNote" value="Anchor-Free 解耦检测头&#xa;分类分支 + 边界框回归 + DFL" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.5;" vertex="1" parent="heads">
+          <mxGeometry x="40" y="720" width="270" height="75" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="oMerge" value="四尺度预测融合&#xa;NMS 后处理" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;" vertex="1" parent="outputs">
+          <mxGeometry x="55" y="70" width="240" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="oResult" value="10类PPE检测结果&#xa;类别 + 置信度 + 边界框" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2.5;" vertex="1" parent="outputs">
+          <mxGeometry x="40" y="230" width="270" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="oClasses" value="安全帽 / 口罩 / 反光衣 / 人员&#xa;安全锥 / 机械 / 车辆及违规类别" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;" vertex="1" parent="outputs">
+          <mxGeometry x="30" y="350" width="290" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c0" value="输入特征 X" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="caaBox">
+          <mxGeometry x="20" y="95" width="95" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="7×7&#xa;平均池化" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="caaBox">
+          <mxGeometry x="135" y="95" width="95" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="1×1 Conv&#xa;+ BN + SiLU" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="caaBox">
+          <mxGeometry x="250" y="95" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="1×11 深度卷积&#xa;水平长程上下文" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=11;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="caaBox">
+          <mxGeometry x="380" y="90" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="11×1 深度卷积&#xa;垂直长程上下文" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=11;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="caaBox">
+          <mxGeometry x="530" y="90" width="130" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="1×1 Conv + BN&#xa;Sigmoid门控" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=11;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="caaBox">
+          <mxGeometry x="680" y="95" width="115" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="X ⊗ A(X)&#xa;上下文增强特征" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fillColor=#F3E8FF;strokeColor=#7E57A1;strokeWidth=2;" vertex="1" parent="caaBox">
+          <mxGeometry x="710" y="185" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cSkip" value="保留原特征" style="text;html=1;align=center;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#7E57A1;" vertex="1" parent="caaBox">
+          <mxGeometry x="310" y="190" width="110" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="l1" value="低学习率&#xa;AdamW, 1×10⁻⁴" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#FCE8EE;strokeColor=#C75B7A;" vertex="1" parent="locftBox">
+          <mxGeometry x="30" y="50" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="弱几何增强&#xa;关闭 Mosaic" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#FCE8EE;strokeColor=#C75B7A;" vertex="1" parent="locftBox">
+          <mxGeometry x="270" y="50" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="定位损失重加权&#xa;Box=9.0，DFL=2.0" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fillColor=#FCE8EE;strokeColor=#C75B7A;" vertex="1" parent="locftBox">
+          <mxGeometry x="510" y="50" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="定位收益&#xa;AP75 +2.23，AP-small +2.33" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="locftBox">
+          <mxGeometry x="790" y="50" width="290" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" value="TensorRT FP16 部署&#xa;1.10 ms/图，纯推理约5.8×加速" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="locftBox">
+          <mxGeometry x="1120" y="50" width="500" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_b0_b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bInput" target="bP1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_b1_b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bP1" target="bP2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_b2_b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bP2" target="bP3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_b3_b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bP3" target="bP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_b4_b5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="bP4" target="bP5"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_b5_np5" value="主干输出" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bP5" target="nP5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_np5_np4" value="上采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="nP5" target="nP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_np4_np3" value="上采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="nP4" target="nP3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_np3_np2" value="上采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#C75B7A;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="nP3" target="nP2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_p4_skip" value="跳接P4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bP4" target="nP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_p3_skip" value="跳接P3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bP3" target="nP3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_p2_skip" value="新增跳接P2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;fontStyle=1;strokeColor=#C75B7A;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bP2" target="nP2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_np2_dp3" value="下采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.3;" edge="1" parent="1" source="nP2" target="dP3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1060" y="580"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_np3_dp3" value="拼接N3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="nP3" target="dP3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_dp3_dp4" value="下采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dP3" target="dP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_np4_dp4" value="拼接N4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nP4" target="dP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_dp4_dp5" value="下采样×2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=11;strokeColor=#6C8EBF;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dP4" target="dP5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_np5_dp5" value="拼接P5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nP5" target="dP5"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_n2_h2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C75B7A;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="nP2" target="hP2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_d3_h3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D79B00;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dP3" target="hP3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_d4_h4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D79B00;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dP4" target="hP4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_d5_h5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D79B00;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dP5" target="hP5"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_h2_merge" value="P2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#C75B7A;strokeWidth=2.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="hP2" target="oMerge"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_h3_merge" value="P3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#D79B00;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" parent="1" source="hP3" target="oMerge"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1910" y="695"/><mxPoint x="1910" y="620"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_h4_merge" value="P4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#D79B00;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="hP4" target="oMerge"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1920" y="865"/><mxPoint x="1920" y="650"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_h5_merge" value="P5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#D79B00;strokeWidth=1.8;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.85;" edge="1" parent="1" source="hP5" target="oMerge"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1930" y="1055"/><mxPoint x="1930" y="670"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_merge_result" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82B366;strokeWidth=2.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="oMerge" target="oResult"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_c0_c1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="c0" target="c1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c1_c2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="c1" target="c2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c2_c3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="c2" target="c3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c3_c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="c3" target="c4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c4_c5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="c4" target="c5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c5_c6" value="注意力 A(X)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#7E57A1;strokeWidth=1.8;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.7;entryY=0;" edge="1" parent="1" source="c5" target="c6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_c0_c6" value="恒等分支 X" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=10;strokeColor=#7E57A1;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.1;entryY=0;" edge="1" parent="1" source="c0" target="c6"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1500" y="345"/><mxPoint x="2180" y="345"/></Array></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
