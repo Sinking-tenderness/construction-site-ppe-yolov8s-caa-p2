@@ -23,6 +23,8 @@ def main() -> None:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError):
             continue
+        if not isinstance(data, dict):
+            continue
         record = {"file": str(path)}
         for key, value in data.items():
             if isinstance(value, dict):
@@ -43,4 +45,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
