@@ -1,0 +1,31 @@
+{
+  "model": "runs/train/yolov8s_baseline_e200_seed88/weights/best.pt",
+  "tag": "baseline",
+  "split": "test",
+  "elapsed_seconds": 7.611923694610596,
+  "metrics": {
+    "metrics/precision(B)": 0.9189621102288535,
+    "metrics/recall(B)": 0.7634923238427309,
+    "metrics/mAP50(B)": 0.8309094907272726,
+    "metrics/mAP50-95(B)": 0.5641898220767768,
+    "fitness": 0.5641898220767768
+  },
+  "per_class_map50_95": {
+    "Hardhat": 0.6661599383294987,
+    "Mask": 0.5987939137882738,
+    "NO-Hardhat": 0.40361000027719146,
+    "NO-Mask": 0.49143800594607756,
+    "NO-Safety Vest": 0.6130666736013681,
+    "Person": 0.6308436092920757,
+    "Safety Cone": 0.2610405459326034,
+    "Safety Vest": 0.7038558878749914,
+    "machinery": 0.7280355652819301,
+    "vehicle": 0.5450540804437587
+  },
+  "speed_ms_per_image": {
+    "preprocess": 2.62967751520436,
+    "inference": 13.006462647420605,
+    "loss": 0.0008513651243070276,
+    "postprocess": 0.763057026921249
+  }
+}

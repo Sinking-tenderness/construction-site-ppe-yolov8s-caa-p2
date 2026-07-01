@@ -1,0 +1,16 @@
+{
+  "tag": "caa_test_640_tta",
+  "metrics": {
+    "metrics/precision(B)": 0.908499529389293,
+    "metrics/recall(B)": 0.7712017971221681,
+    "metrics/mAP50(B)": 0.8374186114605584,
+    "metrics/mAP50-95(B)": 0.5761617439538632,
+    "fitness": 0.5761617439538632
+  },
+  "speed_ms_per_image": {
+    "preprocess": 2.530550266184458,
+    "inference": 21.279913986601482,
+    "loss": 0.0008322843691197837,
+    "postprocess": 0.38278230079790443
+  }
+}

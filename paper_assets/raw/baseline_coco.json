@@ -1,0 +1,22 @@
+{
+  "model": "/root/autodl-tmp/ppe-project/runs/train/yolov8s_baseline_e200_seed88/weights/best.pt",
+  "tag": "baseline",
+  "method": "standard",
+  "imgsz": 640,
+  "metrics": {
+    "AP": 0.5388943594164943,
+    "AP50": 0.8087799768091264,
+    "AP75": 0.631171116516979,
+    "AP_small": 0.37322877662110016,
+    "AP_medium": 0.6106972072473664,
+    "AP_large": 0.6799984636881513,
+    "AR_1": 0.2703379173505295,
+    "AR_10": 0.5471358566483737,
+    "AR_100": 0.5917580374817093,
+    "AR_small": 0.41911535493827157,
+    "AR_medium": 0.6933139873639874,
+    "AR_large": 0.7114355137466591
+  },
+  "mean_seconds_per_image": 0.02018901551278626,
+  "fps": 49.53188526536484
+}

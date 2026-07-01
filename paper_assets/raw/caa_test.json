@@ -1,0 +1,31 @@
+{
+  "model": "runs/train/yolov8s_caa_e200_seed88/weights/best.pt",
+  "tag": "caa",
+  "split": "test",
+  "elapsed_seconds": 7.421559810638428,
+  "metrics": {
+    "metrics/precision(B)": 0.9209228927108738,
+    "metrics/recall(B)": 0.7775168614203203,
+    "metrics/mAP50(B)": 0.8427140065917952,
+    "metrics/mAP50-95(B)": 0.5823136107694642,
+    "fitness": 0.5823136107694642
+  },
+  "per_class_map50_95": {
+    "Hardhat": 0.6981162940781661,
+    "Mask": 0.6293533625592703,
+    "NO-Hardhat": 0.4708520169302153,
+    "NO-Mask": 0.4859863714370253,
+    "NO-Safety Vest": 0.6218397446936806,
+    "Person": 0.6337042392698328,
+    "Safety Cone": 0.2575743712397581,
+    "Safety Vest": 0.7132645984147468,
+    "machinery": 0.7291566967937938,
+    "vehicle": 0.5832884122781532
+  },
+  "speed_ms_per_image": {
+    "preprocess": 4.720226293656885,
+    "inference": 9.303344731650702,
+    "loss": 0.0009714830212476775,
+    "postprocess": 0.8246632429157815
+  }
+}
