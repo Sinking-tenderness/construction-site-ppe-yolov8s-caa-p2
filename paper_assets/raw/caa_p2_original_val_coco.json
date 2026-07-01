@@ -1,0 +1,22 @@
+{
+  "model": "/root/autodl-tmp/ppe-project/runs/train/yolov8s_caa_p2_e200_seed88/weights/best.pt",
+  "tag": "caa_p2_original_val",
+  "method": "standard",
+  "imgsz": 640,
+  "metrics": {
+    "AP": 0.6031124820087299,
+    "AP50": 0.8720085381828931,
+    "AP75": 0.7017867480394853,
+    "AP_small": 0.4556890125127066,
+    "AP_medium": 0.6314360571316059,
+    "AP_large": 0.7091391469721436,
+    "AR_1": 0.3901849059518952,
+    "AR_10": 0.6350085846991942,
+    "AR_100": 0.6607665005390383,
+    "AR_small": 0.5105343669250646,
+    "AR_medium": 0.6815338827838826,
+    "AR_large": 0.7578486336201854
+  },
+  "mean_seconds_per_image": 0.01642484028349843,
+  "fps": 60.883392638202494
+}

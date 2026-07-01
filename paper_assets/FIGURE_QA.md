@@ -1,6 +1,6 @@
 # Figure QA
 
-- Core conclusion: CAA improves overall accuracy; P2 improves small-object AP/AR; TensorRT accelerates inference with a measurable accuracy trade-off.
+- Core conclusion: CAA improves overall accuracy; P2 improves small-object AP/AR; localization fine-tuning improves AP75; TensorRT accelerates inference with a measurable accuracy trade-off.
 - Archetype: quantitative grid.
 - Backend: Python/matplotlib only.
 - Final width: 183 mm-equivalent double-column figures.

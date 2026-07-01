@@ -1,0 +1,22 @@
+{
+  "model": "/root/autodl-tmp/ppe-project/runs/train/yolov8s_caa_p2_locft_e30_seed88/weights/best.pt",
+  "tag": "caa_p2_locft_test",
+  "method": "standard",
+  "imgsz": 640,
+  "metrics": {
+    "AP": 0.5675907355132396,
+    "AP50": 0.8471945608816889,
+    "AP75": 0.6480191448625543,
+    "AP_small": 0.4230352298208799,
+    "AP_medium": 0.6138595631018392,
+    "AP_large": 0.6979260762815851,
+    "AR_1": 0.2783001212935602,
+    "AR_10": 0.5647735312728963,
+    "AR_100": 0.6245146540150752,
+    "AR_small": 0.48225148809523816,
+    "AR_medium": 0.6858039687414689,
+    "AR_large": 0.7297566881003412
+  },
+  "mean_seconds_per_image": 0.02317910682319141,
+  "fps": 43.14230084998224
+}

@@ -1,0 +1,31 @@
+{
+  "model": "runs/train/yolov8s_caa_p2_locft_e30_seed88/weights/best.engine",
+  "tag": "caa_p2_locft_tensorrt_fp16",
+  "split": "test",
+  "elapsed_seconds": 5.5813915729522705,
+  "metrics": {
+    "metrics/precision(B)": 0.9331175338892633,
+    "metrics/recall(B)": 0.7932154357511269,
+    "metrics/mAP50(B)": 0.8603416944652252,
+    "metrics/mAP50-95(B)": 0.5822483449305231,
+    "fitness": 0.5822483449305231
+  },
+  "per_class_map50_95": {
+    "Hardhat": 0.6823013173779511,
+    "Mask": 0.6434754054316852,
+    "NO-Hardhat": 0.43155534051292416,
+    "NO-Mask": 0.5618478207752878,
+    "NO-Safety Vest": 0.6253305325640819,
+    "Person": 0.596269025294863,
+    "Safety Cone": 0.2757525530676749,
+    "Safety Vest": 0.6914726192463174,
+    "machinery": 0.7126658432104839,
+    "vehicle": 0.6018129918239618
+  },
+  "speed_ms_per_image": {
+    "preprocess": 1.0745941956595677,
+    "inference": 1.1008891118008914,
+    "loss": 0.01054288955723367,
+    "postprocess": 1.172412368582516
+  }
+}

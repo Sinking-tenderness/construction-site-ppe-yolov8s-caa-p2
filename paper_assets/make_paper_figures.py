@@ -148,8 +148,8 @@ def build_source_data() -> dict[str, pd.DataFrame]:
 
     deployment_rows = []
     for label, filename in [
-        ("PyTorch FP32", "caa_p2_pytorch_fp32.json"),
-        ("TensorRT FP16", "caa_p2_tensorrt_fp16.json"),
+        ("PyTorch FP32", "caa_p2_locft_pytorch_fp32.json"),
+        ("TensorRT FP16", "caa_p2_locft_tensorrt_fp16.json"),
     ]:
         data = load_json(filename)
         speed = data["speed_ms_per_image"]
@@ -597,6 +597,108 @@ def figure_deployment(data: dict[str, pd.DataFrame]) -> None:
     save_all(fig, "figure_6_tensorrt_deployment")
 
 
+def figure_localization_finetune() -> None:
+    labels = ["Original P2", "P2 + LocFT"]
+    colors = ["#E4CCD8", "#D98FA8"]
+
+    def overall_frame(original_name: str, finetuned_name: str) -> pd.DataFrame:
+        rows = []
+        for label, filename in zip(labels, [original_name, finetuned_name]):
+            metrics = load_json(filename)["metrics"]
+            rows.append(
+                {
+                    "Strategy": label,
+                    "Precision": metrics["metrics/precision(B)"] * 100,
+                    "Recall": metrics["metrics/recall(B)"] * 100,
+                    "mAP50": metrics["metrics/mAP50(B)"] * 100,
+                    "mAP50-95": metrics["metrics/mAP50-95(B)"] * 100,
+                }
+            )
+        return pd.DataFrame(rows).set_index("Strategy")
+
+    def coco_frame(original_name: str, finetuned_name: str) -> pd.DataFrame:
+        rows = []
+        for label, filename in zip(labels, [original_name, finetuned_name]):
+            metrics = load_json(filename)["metrics"]
+            rows.append(
+                {
+                    "Strategy": label,
+                    "AP": metrics["AP"] * 100,
+                    "AP50": metrics["AP50"] * 100,
+                    "AP75": metrics["AP75"] * 100,
+                    "AP-small": metrics["AP_small"] * 100,
+                }
+            )
+        return pd.DataFrame(rows).set_index("Strategy")
+
+    val_overall = overall_frame("caa_p2_original_val.json", "caa_p2_locft_val.json")
+    val_coco = coco_frame(
+        "caa_p2_original_val_coco.json", "caa_p2_locft_val_coco.json"
+    )
+    test_overall = overall_frame("caa_p2_test.json", "caa_p2_locft_test.json")
+    test_coco = coco_frame("caa_p2_coco.json", "caa_p2_locft_coco.json")
+
+    val_overall.to_csv(
+        SOURCE / "localization_finetune_validation_overall.csv", encoding="utf-8-sig"
+    )
+    val_coco.to_csv(
+        SOURCE / "localization_finetune_validation_coco.csv", encoding="utf-8-sig"
+    )
+    test_overall.to_csv(
+        SOURCE / "localization_finetune_test_overall.csv", encoding="utf-8-sig"
+    )
+    test_coco.to_csv(
+        SOURCE / "localization_finetune_test_coco.csv", encoding="utf-8-sig"
+    )
+
+    def paired(ax: plt.Axes, frame: pd.DataFrame, ylabel: str, ylim) -> None:
+        x = np.arange(len(frame.columns))
+        width = 0.34
+        for i, (label, color) in enumerate(zip(frame.index, colors)):
+            bars = ax.bar(
+                x + (i - 0.5) * width,
+                frame.loc[label],
+                width,
+                color=color,
+                edgecolor=EDGE,
+                linewidth=0.6,
+                label=label,
+            )
+            for bar, value in zip(bars, frame.loc[label]):
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    value + 0.65,
+                    f"{value:.1f}",
+                    ha="center",
+                    fontsize=5.5,
+                    rotation=90,
+                )
+        ax.set_xticks(x)
+        ax.set_xticklabels(frame.columns, rotation=15, ha="right", fontsize=6)
+        ax.set_ylabel(ylabel)
+        ax.set_ylim(*ylim)
+
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.6))
+    plt.subplots_adjust(wspace=0.3, hspace=0.45)
+    paired(axes[0, 0], val_overall, "Validation score (%)", (55, 98))
+    axes[0, 0].set_title("Validation: detector metrics")
+    axes[0, 0].legend(fontsize=6)
+    panel_label(axes[0, 0], "a")
+
+    paired(axes[0, 1], val_coco, "Validation COCO AP (%)", (40, 92))
+    axes[0, 1].set_title("Validation: localization metrics")
+    panel_label(axes[0, 1], "b")
+
+    paired(axes[1, 0], test_overall, "Test score (%)", (55, 98))
+    axes[1, 0].set_title("Held-out test: detector metrics")
+    panel_label(axes[1, 0], "c")
+
+    paired(axes[1, 1], test_coco, "Test COCO AP (%)", (38, 90))
+    axes[1, 1].set_title("Held-out test: localization metrics")
+    panel_label(axes[1, 1], "d")
+    save_all(fig, "figure_7_localization_finetune")
+
+
 def main() -> None:
     data = build_source_data()
     frames = load_training_frames()
@@ -606,6 +708,7 @@ def main() -> None:
     figure_losses(frames)
     figure_inference_ablation(data)
     figure_deployment(data)
+    figure_localization_finetune()
     print(f"Saved figures to {FIGURES}")
     print(f"Saved source data to {SOURCE}")
 
