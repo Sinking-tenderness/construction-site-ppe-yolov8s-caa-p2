@@ -30,8 +30,10 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
     save_environment(output / "environment.json")
 
-    model = YOLO(str(resolve_project_path(args.model)))
-    model.info(verbose=True)
+    model_path = resolve_project_path(args.model)
+    model = YOLO(str(model_path), task="detect")
+    if model_path.suffix == ".pt":
+        model.info(verbose=True)
     started_at = time.time()
     metrics = model.val(
         data=str(resolve_project_path(args.data)),
