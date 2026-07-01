@@ -15,7 +15,11 @@ from utils.telemetry import GpuTelemetry, save_environment
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", choices=["baseline", "caa"], required=True)
+    parser.add_argument(
+        "--variant",
+        choices=["baseline", "caa", "caa_p2"],
+        required=True,
+    )
     parser.add_argument("--config", default="configs/experiment.yaml")
     parser.add_argument("--data", default="configs/data.yaml")
     parser.add_argument("--weights", default="weights/yolov8s.pt")
@@ -37,7 +41,11 @@ def build_model(variant: str, pretrained_weights: str) -> YOLO:
         return YOLO(str(pretrained_path))
 
     register_custom_modules()
-    model = YOLO(str(ROOT / "models" / "yolov8s-caa.yaml"))
+    model_config = {
+        "caa": "yolov8s-caa.yaml",
+        "caa_p2": "yolov8s-caa-p2.yaml",
+    }[variant]
+    model = YOLO(str(ROOT / "models" / model_config))
     model.load(str(pretrained_path))
     return model
 

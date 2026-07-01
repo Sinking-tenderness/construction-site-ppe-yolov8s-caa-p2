@@ -1,0 +1,45 @@
+# YOLOv8s-CAA with an additional stride-4 P2 detection branch.
+# The P2 branch preserves high-resolution detail for small PPE targets.
+
+nc: 10
+
+backbone:
+  - [-1, 1, Conv, [32, 3, 2]]
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, C2f, [64, true]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 2, C2f, [128, true]]
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [-1, 1, C2fCAA, [256, 256, 2, true, 11]]
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [-1, 1, C2fCAA, [512, 512, 1, true, 11]]
+  - [-1, 1, SPPF, [512, 5]]
+
+head:
+  # Top-down P5 -> P4 -> P3 -> P2 feature fusion.
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 6], 1, Concat, [1]]
+  - [-1, 1, C2f, [256]]
+
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 1, C2f, [128]]
+
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 1, C2f, [64]]
+
+  # Bottom-up aggregation from P2 back to P5.
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [[-1, 15], 1, Concat, [1]]
+  - [-1, 1, C2f, [128]]
+
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [[-1, 12], 1, Concat, [1]]
+  - [-1, 1, C2f, [256]]
+
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 9], 1, Concat, [1]]
+  - [-1, 1, C2f, [512]]
+
+  - [[18, 21, 24, 27], 1, Detect, [nc]]
