@@ -1,87 +1,198 @@
-# PPE Safety Detection: YOLOv8s + CAA + SAHI
+# Construction Site PPE Detection with YOLOv8s-CAA-P2
 
-This project reproduces the YOLOv8s PPE baseline, evaluates a CVPR 2024
-Context Anchor Attention ablation, and compares normal inference with SAHI
-sliced inference.
+This repository contains a reproducible course-project implementation for construction-site personal protective equipment (PPE) detection. The project starts from a YOLOv8s baseline, integrates Context Anchor Attention (CAA) into deeper backbone stages, adds a high-resolution P2 detection branch for small targets, applies a localization fine-tuning stage, and provides a lightweight Streamlit demo website.
 
-## Experiment matrix
+> Note: datasets, trained weights and training runs are intentionally not included in this repository. Put them under `data/`, `weights/` and `runs/` following the structure below.
 
-| ID | Model | Inference |
-|---|---|---|
-| A | YOLOv8s | normal |
-| B | YOLOv8s-CAA | normal |
-| C | YOLOv8s | SAHI |
-| D | YOLOv8s-CAA | SAHI |
+## Highlights
 
-Training settings are shared between A and B: 200 epochs, 640 image size,
-batch 16, seed 88, AMP, validation every epoch, and the same data split.
+- YOLOv8s baseline for 10-class construction-site PPE detection.
+- CAA attention module adapted from PKINet-style Context Anchor Attention.
+- P2 high-resolution detection branch for small objects such as helmets, masks and safety cones.
+- Localization fine-tuning script for improving strict-IoU box quality.
+- COCO-style evaluation scripts including AP-small and AR-small.
+- TensorRT FP16 benchmark scripts for deployment acceleration.
+- Streamlit web demo with image upload, camera input, quality pre-check, violation warning and result download.
 
-Place the COCO-pretrained `yolov8s.pt` at `weights/yolov8s.pt`. The published
-author checkpoint may optionally be stored as `weights/author_best.pt` for
-reference-only evaluation.
+## Project Structure
 
-On AutoDL, `scripts/prepare_remote.sh` reuses the CUDA-enabled PyTorch already
-provided by the image and installs the remaining pinned training packages.
+```text
+ppe-project/
+├── configs/                 # data and experiment configuration
+├── models/                  # YOLOv8s-CAA and YOLOv8s-CAA-P2 YAML files
+├── paper_assets/            # reproducible figures and source metrics
+├── ppe_modules/             # custom CAA and C2fCAA modules
+├── scripts/                 # training/evaluation/benchmark shell scripts
+├── utils/                   # config, dataset and telemetry helpers
+├── train.py                 # unified training entry point
+├── finetune_localization.py # localization fine-tuning
+├── evaluate.py              # Ultralytics mAP evaluation
+├── evaluate_coco.py         # COCO AP/AR evaluation
+├── verify_dataset.py        # dataset validation and COCO annotation export
+└── web_app.py               # Streamlit demo application
+```
 
-## Data layout
+Expected local data layout:
 
 ```text
 data/ppe/
-├── train/images + labels
-├── valid/images + labels
-└── test/images + labels
+├── train/images + train/labels
+├── valid/images + valid/labels
+└── test/images + test/labels
 ```
 
-## Verify data
+The dataset config is stored in `configs/data.yaml`.
+
+## Classes
+
+The project uses 10 detection classes:
+
+```text
+Hardhat, Mask, NO-Hardhat, NO-Mask, NO-Safety Vest,
+Person, Safety Cone, Safety Vest, machinery, vehicle
+```
+
+The violation classes used by the web demo are:
+
+```text
+NO-Hardhat, NO-Mask, NO-Safety Vest
+```
+
+## Installation
+
+Training environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+For Windows web-demo usage:
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements-web.txt
+```
+
+## Dataset Check
 
 ```bash
 python verify_dataset.py --make-coco
 ```
 
-## Smoke tests before paid GPU training
+This checks label integrity and can generate COCO-format annotations for AP-small/AP-medium/AP-large evaluation.
 
-```bash
-python train.py --variant baseline --epochs 1 --imgsz 320 --batch 2 --device cpu --fraction 0.01 --workers 0 --name smoke_baseline
-python train.py --variant caa --epochs 1 --imgsz 320 --batch 2 --device cpu --fraction 0.01 --workers 0 --name smoke_caa
+## Training
+
+Place the COCO-pretrained YOLOv8s weight at:
+
+```text
+weights/yolov8s.pt
 ```
 
-## Full training
+Run the three main models:
 
 ```bash
-bash scripts/run_baseline.sh
-bash scripts/run_caa.sh
+python train.py --variant baseline --name yolov8s_baseline_e200_seed88
+python train.py --variant caa --name yolov8s_caa_e200_seed88
+python train.py --variant caa_p2 --name yolov8s_caa_p2_e200_seed88
 ```
 
-Run each command inside a separate `tmux` session.
+Shared training settings are stored in `configs/experiment.yaml`:
 
-To run training and all evaluations sequentially:
+- 200 epochs
+- image size 640
+- batch size 16
+- seed 88
+- AMP enabled
+- validation every epoch
+
+Localization fine-tuning:
 
 ```bash
-bash scripts/run_full_pipeline.sh
+python finetune_localization.py \
+  --model runs/train/yolov8s_caa_p2_e200_seed88/weights/best.pt
 ```
 
 ## Evaluation
 
+Standard YOLO metrics:
+
 ```bash
-python evaluate.py --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt
-python evaluate.py --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt
-
-python evaluate_coco.py --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt
-python evaluate_coco.py --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt
-
-python evaluate_sahi.py --model runs/train/yolov8s_baseline_e200_seed88/weights/best.pt
-python evaluate_sahi.py --model runs/train/yolov8s_caa_e200_seed88/weights/best.pt
+python evaluate.py --model runs/train/yolov8s_caa_p2_locft_e30_seed88/weights/best.pt
 ```
 
-`evaluate_coco.py` and `evaluate_sahi.py` report the same COCO metrics,
-including AP-small, AP-medium, AP-large and inference speed.
+COCO-style metrics:
 
-## Website
+```bash
+python evaluate_coco.py --model runs/train/yolov8s_caa_p2_locft_e30_seed88/weights/best.pt
+```
+
+## Reported Results
+
+Main ablation results on the held-out test split:
+
+| Model | Precision | Recall | mAP50 | mAP50-95 |
+|---|---:|---:|---:|---:|
+| YOLOv8s | 0.9190 | 0.7635 | 0.8309 | 0.5642 |
+| YOLOv8s-CAA | 0.9209 | 0.7775 | 0.8427 | 0.5823 |
+| YOLOv8s-CAA-P2 | 0.9270 | 0.7944 | 0.8652 | 0.5788 |
+| YOLOv8s-CAA-P2-LocFT | 0.9244 | 0.8100 | 0.8653 | 0.5923 |
+
+TensorRT FP16 deployment benchmark:
+
+| Backend | Precision | Recall | mAP50 | mAP50-95 | Inference ms | End-to-end ms |
+|---|---:|---:|---:|---:|---:|---:|
+| PyTorch FP32 | 0.9245 | 0.8101 | 0.8654 | 0.5920 | 6.35 | 7.98 |
+| TensorRT FP16 | 0.9331 | 0.7932 | 0.8603 | 0.5822 | 1.10 | 3.35 |
+
+Figure scripts and source metrics are available in `paper_assets/`.
+
+## Web Demo
+
+Put your final model at one of the following paths:
+
+```text
+weights/yolov8s_caa_p2_locft_best.pt
+weights/yolov8s_caa_p2_best.pt
+weights/author_best.pt
+```
+
+Alternatively, set an environment variable:
+
+```powershell
+$env:PPE_MODEL_PATH="D:\path\to\best.pt"
+```
+
+Start the demo:
 
 ```bash
 streamlit run web_app.py
 ```
 
-GPU telemetry is sampled every five seconds during training. Each run stores
-its environment, requested configuration, Ultralytics results, plots, weights,
-and a JSON summary.
+Open:
+
+```text
+http://localhost:8501
+```
+
+## TensorRT Export
+
+TensorRT engines are hardware/runtime dependent. Export on the same GPU/CUDA/TensorRT environment where you plan to deploy:
+
+```python
+from ultralytics import YOLO
+from ppe_modules import register_custom_modules
+
+register_custom_modules()
+model = YOLO("runs/train/yolov8s_caa_p2_locft_e30_seed88/weights/best.pt")
+model.export(format="engine", imgsz=640, batch=1, half=True, device=0)
+```
+
+## License
+
+This project is released under the MIT License. Dataset and pretrained model licenses should be checked separately before redistribution.

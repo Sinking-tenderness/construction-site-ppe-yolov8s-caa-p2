@@ -7,5 +7,12 @@ data/
 weights/
 runs/
 artifacts/
+report/
+.streamlit/
 *.log
-
+*.pt
+*.pth
+*.onnx
+*.engine
+*.cache
+*.tmp

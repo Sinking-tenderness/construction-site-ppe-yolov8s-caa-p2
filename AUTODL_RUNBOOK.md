@@ -1,12 +1,16 @@
-# AutoDL 4090运行手册
+# AutoDL / Remote GPU Runbook
 
-远程工程目录：
+This document records the recommended remote-GPU workflow. It intentionally avoids hard-coded SSH hosts, ports or passwords.
 
-```text
+## 1. Remote Project Directory
+
+Use a data-disk path such as:
+
+```bash
 /root/autodl-tmp/ppe-project
 ```
 
-## 开卡后检查
+## 2. Environment Check
 
 ```bash
 cd /root/autodl-tmp/ppe-project
@@ -16,9 +20,9 @@ nvidia-smi
 python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
 ```
 
-## 正式运行
+## 3. Full Pipeline
 
-推荐在 `tmux` 中顺序运行完整流程：
+Use `tmux` or `screen` for long-running training:
 
 ```bash
 tmux new -s ppe
@@ -27,46 +31,48 @@ source .venv/bin/activate
 bash scripts/run_full_pipeline.sh 2>&1 | tee full_pipeline.log
 ```
 
-退出但保持任务：
+Detach without stopping:
 
 ```text
-Ctrl+B，然后按D
+Ctrl+B, then D
 ```
 
-重新进入：
+Reattach:
 
 ```bash
 tmux attach -t ppe
 ```
 
-## 只运行训练
+## 4. Individual Runs
 
 ```bash
 bash scripts/run_baseline.sh
 bash scripts/run_caa.sh
+bash scripts/run_caa_p2.sh
+bash scripts/run_localization_finetune.sh
 ```
 
-不要同时运行两个训练任务，否则显存竞争会影响速度和公平性。
+Avoid running several full training jobs on the same GPU at the same time; this affects speed and fairness.
 
-## 记录内容
+## 5. Saved Artifacts
 
-每个训练目录会保存：
+Each training directory stores:
 
-- `results.csv`：每轮损失、Precision、Recall、mAP；
-- `results.png`：训练曲线；
-- `weights/best.pt` 和 `last.pt`；
-- `gpu_telemetry.csv`：每5秒GPU利用率、显存、温度和功耗；
-- `environment.json`：Python、PyTorch、CUDA和GPU信息；
-- `requested_config.yaml`：实验超参数；
-- `training_summary.json`：总用时和最终指标；
-- 混淆矩阵、PR曲线、F1曲线和验证可视化。
+- `results.csv`: per-epoch losses and metrics.
+- `results.png`: training curves.
+- `weights/best.pt` and `weights/last.pt`.
+- `gpu_telemetry.csv`: GPU usage sampled during training.
+- `environment.json`: Python, PyTorch, CUDA and GPU information.
+- `requested_config.yaml` or `.json`: resolved hyperparameters.
+- `training_summary.json` or `finetune_summary.json`: elapsed time and final metrics.
 
-## 下载结果
+## 6. Download Results
 
-在本地PowerShell运行：
+Use your own AutoDL SSH host and port:
 
 ```powershell
-scp -P 11932 -r root@connect.bjb1.seetacloud.com:/root/autodl-tmp/ppe-project/runs D:\ML\ppe-results\
-scp -P 11932 -r root@connect.bjb1.seetacloud.com:/root/autodl-tmp/ppe-project/artifacts D:\ML\ppe-results\
+scp -P <PORT> -r root@<HOST>:/root/autodl-tmp/ppe-project/runs <LOCAL_RESULTS_DIR>
+scp -P <PORT> -r root@<HOST>:/root/autodl-tmp/ppe-project/artifacts <LOCAL_RESULTS_DIR>
 ```
 
+Do not commit downloaded weights or datasets to git.
