@@ -330,7 +330,10 @@ quality = inspect_image_quality(image)
 
 input_column, quality_column = st.columns([1.65, 1], gap="large")
 with input_column:
-    st.image(image, caption="待检测图像", use_container_width=True)
+    # Streamlit 1.32 uses use_column_width for images.
+    # Newer versions also support use_container_width, but this keeps the
+    # demo compatible with the Anaconda Streamlit environment used locally.
+    st.image(image, caption="待检测图像", use_column_width=True)
 with quality_column:
     st.markdown('<div class="section-title">质量预检</div>', unsafe_allow_html=True)
     st.metric("图像质量", f"{quality['score']} / 100", quality["level"])
@@ -406,7 +409,7 @@ metrics[3].metric("端到端耗时", f"{elapsed_ms:.0f} ms")
 
 result_column, checklist_column = st.columns([1.7, 1], gap="large")
 with result_column:
-    st.image(result_image, caption="模型检测结果", use_container_width=True)
+    st.image(result_image, caption="模型检测结果", use_column_width=True)
     st.download_button(
         "下载标注结果",
         data=image_to_png_bytes(result_image),
